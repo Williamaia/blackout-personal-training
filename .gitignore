@@ -33,7 +33,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-# GIFs locais (~2.5 GB). Ficam em public/Exercicios/ neste aparelho.
+# Biblioteca completa de GIFs (~2.5 GB). Os da divisão A–E são versionados com -f.
 /public/Exercicios/
 
 # vercel
