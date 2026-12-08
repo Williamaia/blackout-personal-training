@@ -121,6 +121,13 @@ export interface Profile {
   reduceMotion: boolean;
 }
 
+export interface AuthUser {
+  id: string;
+  email: string;
+  avatarUrl: string | null;
+  provider: string | null;
+}
+
 export interface BlackoutData {
   workouts: Workout[];
   history: HistoryEntry[];

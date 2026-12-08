@@ -8,12 +8,28 @@ import {
   useMemo,
   useReducer,
   useRef,
+  type ReactNode,
 } from "react";
-import { emptyData, loadData, saveData } from "@/lib/storage";
-import { mergeSeedWorkouts } from "@/lib/seed";
+import {
+  deleteAllUserData,
+  deleteHistoryRow,
+  deleteMetricRow,
+  deleteWorkoutRow,
+  fetchCloudData,
+  insertHistory,
+  replaceAllUserData,
+  saveProfileRow,
+  upsertMetric,
+  upsertWorkout,
+} from "@/lib/cloud";
+import { migrateWilliamSnapshot } from "@/lib/migrate-local";
+import { clearDeviceCaches, loadSessionCache, saveSessionCache } from "@/lib/session-cache";
+import { emptyData } from "@/lib/storage";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { createId } from "@/lib/utils";
 import type {
   ActiveSession,
+  AuthUser,
   BlackoutData,
   BodyMetric,
   HistoryEntry,
@@ -21,10 +37,14 @@ import type {
   Workout,
 } from "@/types";
 
-type State = BlackoutData & { ready: boolean; persistError: string | null };
+type State = BlackoutData & {
+  ready: boolean;
+  persistError: string | null;
+  user: AuthUser | null;
+};
 
 type Action =
-  | { type: "HYDRATE"; payload: BlackoutData }
+  | { type: "HYDRATE"; payload: BlackoutData; user: AuthUser | null }
   | { type: "UPSERT_WORKOUT"; workout: Workout }
   | { type: "DELETE_WORKOUT"; id: string }
   | { type: "SET_SESSION"; session: ActiveSession | null }
@@ -38,11 +58,12 @@ type Action =
   | { type: "PERSIST_ERROR"; message: string | null };
 
 const BlackoutContext = createContext<BlackoutContextValue | null>(null);
+const PERSIST_FAIL = "Não foi possível salvar no servidor. Tente de novo.";
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "HYDRATE":
-      return { ...mergeSeedWorkouts(action.payload), ready: true, persistError: null };
+      return { ...action.payload, user: action.user, ready: true, persistError: null };
     case "UPSERT_WORKOUT": {
       const exists = state.workouts.some((item) => item.id === action.workout.id);
       return {
@@ -89,9 +110,9 @@ function reducer(state: State, action: Action): State {
     case "DELETE_METRIC":
       return { ...state, metrics: state.metrics.filter((item) => item.id !== action.id) };
     case "IMPORT":
-      return { ...action.payload, ready: true, persistError: null };
+      return { ...action.payload, user: state.user, ready: true, persistError: null };
     case "RESET":
-      return { ...mergeSeedWorkouts(emptyData), ready: true, persistError: null };
+      return { ...emptyData, user: state.user, ready: true, persistError: null };
     case "PERSIST_ERROR":
       return { ...state, persistError: action.message };
     default:
@@ -110,94 +131,284 @@ interface BlackoutContextValue extends State {
   deleteMetric: (id: string) => void;
   importAll: (payload: BlackoutData) => void;
   resetAll: () => void;
+  signOut: () => Promise<void>;
   persistError: string | null;
 }
 
-export function BlackoutProvider({ children }: { children: React.ReactNode }) {
+export function BlackoutProvider({
+  children,
+  supabaseUrl,
+  supabaseAnonKey,
+}: {
+  children: ReactNode;
+  supabaseUrl: string;
+  supabaseAnonKey: string;
+}) {
   const [state, dispatch] = useReducer(reducer, {
     ...emptyData,
     ready: false,
     persistError: null,
+    user: null,
   });
-  const skipPersist = useRef(true);
+  const skipProfilePersist = useRef(true);
+  const profileRef = useRef(state.profile);
+  profileRef.current = state.profile;
 
-  useEffect(() => {
-    const merged = mergeSeedWorkouts(loadData());
-    dispatch({ type: "HYDRATE", payload: merged });
-    try {
-      saveData(merged);
-    } catch {
-      dispatch({
-        type: "PERSIST_ERROR",
-        message: "Não foi possível salvar os dados neste dispositivo.",
-      });
-    }
+  const supabase = useMemo(() => {
+    if (!supabaseUrl || !supabaseAnonKey) return null;
+    return createBrowserSupabase(supabaseUrl, supabaseAnonKey);
+  }, [supabaseUrl, supabaseAnonKey]);
+
+  const reportPersist = useCallback((error: unknown) => {
+    console.error(error);
+    dispatch({ type: "PERSIST_ERROR", message: PERSIST_FAIL });
   }, []);
 
-  useEffect(() => {
-    if (!state.ready) return;
-    if (skipPersist.current) {
-      skipPersist.current = false;
+  const hydrate = useCallback(async () => {
+    if (!supabase) {
+      dispatch({ type: "HYDRATE", payload: emptyData, user: null });
+      dispatch({
+        type: "PERSIST_ERROR",
+        message: "Login ainda não está configurado neste ambiente.",
+      });
       return;
     }
-    try {
-      saveData({
-        workouts: state.workouts,
-        history: state.history,
-        session: state.session,
-        profile: state.profile,
-        metrics: state.metrics,
-        seedVersion: state.seedVersion,
-      });
-      dispatch({ type: "PERSIST_ERROR", message: null });
-    } catch {
-      dispatch({
-        type: "PERSIST_ERROR",
-        message: "Não foi possível salvar os dados neste dispositivo.",
-      });
+
+    skipProfilePersist.current = true;
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      dispatch({ type: "HYDRATE", payload: emptyData, user: null });
+      return;
     }
-  }, [state.ready, state.workouts, state.history, state.session, state.profile, state.metrics, state.seedVersion]);
 
-  const saveWorkout = useCallback((workout: Workout) => {
-    dispatch({ type: "UPSERT_WORKOUT", workout });
-  }, []);
+    let migrationError: unknown = null;
+    try {
+      await migrateWilliamSnapshot(supabase, user.email);
+    } catch (error) {
+      migrationError = error;
+    }
 
-  const deleteWorkout = useCallback((id: string) => {
-    dispatch({ type: "DELETE_WORKOUT", id });
-  }, []);
+    try {
+      const cloud = await fetchCloudData(supabase);
+      const cached = loadSessionCache(user.id);
+      const session =
+        cached && cloud.data.workouts.some((workout) => workout.id === cached.workoutId)
+          ? cached
+          : null;
+      if (cached && !session) {
+        saveSessionCache(user.id, null);
+      }
+      dispatch({
+        type: "HYDRATE",
+        payload: { ...cloud.data, session },
+        user: cloud.user,
+      });
+      if (migrationError) reportPersist(migrationError);
+    } catch (error) {
+      dispatch({
+        type: "HYDRATE",
+        payload: { ...emptyData, session: loadSessionCache(user.id) },
+        user: {
+          id: user.id,
+          email: user.email ?? "",
+          avatarUrl:
+            (typeof user.user_metadata?.avatar_url === "string" && user.user_metadata.avatar_url) ||
+            (typeof user.user_metadata?.picture === "string" && user.user_metadata.picture) ||
+            null,
+          provider: typeof user.app_metadata?.provider === "string" ? user.app_metadata.provider : null,
+        },
+      });
+      reportPersist(error);
+    }
+  }, [reportPersist, supabase]);
 
-  const setSession = useCallback((session: ActiveSession | null) => {
-    dispatch({ type: "SET_SESSION", session });
-  }, []);
+  useEffect(() => {
+    void hydrate();
+    if (!supabase) return;
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        skipProfilePersist.current = true;
+        dispatch({ type: "HYDRATE", payload: emptyData, user: null });
+        return;
+      }
+      if (event === "SIGNED_IN" || event === "USER_UPDATED") {
+        void hydrate();
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, [hydrate, supabase]);
 
-  const completeSession = useCallback((entry: HistoryEntry) => {
-    dispatch({ type: "ADD_HISTORY", entry });
-  }, []);
+  useEffect(() => {
+    if (!state.ready || !state.user || !supabase) return;
+    if (skipProfilePersist.current) {
+      skipProfilePersist.current = false;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      void saveProfileRow(supabase, state.user!.id, profileRef.current).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [reportPersist, state.profile, state.ready, state.user, supabase]);
 
-  const deleteHistory = useCallback((id: string) => {
-    dispatch({ type: "DELETE_HISTORY", id });
-  }, []);
+  const saveWorkout = useCallback(
+    (workout: Workout) => {
+      dispatch({ type: "UPSERT_WORKOUT", workout });
+      if (!supabase || !state.user) return;
+      void upsertWorkout(supabase, state.user.id, workout).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    },
+    [reportPersist, state.user, supabase],
+  );
+
+  const deleteWorkout = useCallback(
+    (id: string) => {
+      dispatch({ type: "DELETE_WORKOUT", id });
+      if (state.user) {
+        try {
+          saveSessionCache(
+            state.user.id,
+            state.session?.workoutId === id ? null : state.session,
+          );
+        } catch (error) {
+          reportPersist(error);
+        }
+      }
+      if (!supabase || !state.user) return;
+      void deleteWorkoutRow(supabase, state.user.id, id).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    },
+    [reportPersist, state.session, state.user, supabase],
+  );
+
+  const setSession = useCallback(
+    (session: ActiveSession | null) => {
+      dispatch({ type: "SET_SESSION", session });
+      if (!state.user) return;
+      try {
+        saveSessionCache(state.user.id, session);
+      } catch (error) {
+        reportPersist(error);
+      }
+    },
+    [reportPersist, state.user],
+  );
+
+  const completeSession = useCallback(
+    (entry: HistoryEntry) => {
+      dispatch({ type: "ADD_HISTORY", entry });
+      if (state.user) {
+        try {
+          saveSessionCache(state.user.id, null);
+        } catch (error) {
+          reportPersist(error);
+        }
+      }
+      if (!supabase || !state.user) return;
+      void insertHistory(supabase, state.user.id, entry).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    },
+    [reportPersist, state.user, supabase],
+  );
+
+  const deleteHistory = useCallback(
+    (id: string) => {
+      dispatch({ type: "DELETE_HISTORY", id });
+      if (!supabase || !state.user) return;
+      void deleteHistoryRow(supabase, state.user.id, id).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    },
+    [reportPersist, state.user, supabase],
+  );
 
   const patchProfile = useCallback((profile: Partial<Profile>) => {
     dispatch({ type: "PATCH_PROFILE", profile });
   }, []);
 
-  const saveMetric = useCallback((metric: BodyMetric) => {
-    dispatch({ type: "UPSERT_METRIC", metric });
-  }, []);
+  const saveMetric = useCallback(
+    (metric: BodyMetric) => {
+      dispatch({ type: "UPSERT_METRIC", metric });
+      if (!supabase || !state.user) return;
+      void upsertMetric(supabase, state.user.id, metric).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    },
+    [reportPersist, state.user, supabase],
+  );
 
-  const deleteMetric = useCallback((id: string) => {
-    dispatch({ type: "DELETE_METRIC", id });
-  }, []);
+  const deleteMetric = useCallback(
+    (id: string) => {
+      dispatch({ type: "DELETE_METRIC", id });
+      if (!supabase || !state.user) return;
+      void deleteMetricRow(supabase, state.user.id, id).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    },
+    [reportPersist, state.user, supabase],
+  );
 
-  const importAll = useCallback((payload: BlackoutData) => {
-    skipPersist.current = false;
-    dispatch({ type: "IMPORT", payload });
-  }, []);
+  const importAll = useCallback(
+    (payload: BlackoutData) => {
+      skipProfilePersist.current = true;
+      dispatch({ type: "IMPORT", payload });
+      if (state.user) {
+        try {
+          saveSessionCache(state.user.id, payload.session);
+        } catch (error) {
+          reportPersist(error);
+        }
+      }
+      if (!supabase || !state.user) return;
+      void replaceAllUserData(supabase, state.user.id, payload).then(
+        () => dispatch({ type: "PERSIST_ERROR", message: null }),
+        reportPersist,
+      );
+    },
+    [reportPersist, state.user, supabase],
+  );
 
   const resetAll = useCallback(() => {
+    skipProfilePersist.current = true;
     dispatch({ type: "RESET" });
-  }, []);
+    if (state.user) {
+      try {
+        saveSessionCache(state.user.id, null);
+      } catch (error) {
+        reportPersist(error);
+      }
+    }
+    if (!supabase || !state.user) return;
+    void deleteAllUserData(supabase, state.user.id).then(
+      () => dispatch({ type: "PERSIST_ERROR", message: null }),
+      reportPersist,
+    );
+  }, [reportPersist, state.user, supabase]);
+
+  const signOut = useCallback(async () => {
+    clearDeviceCaches();
+    skipProfilePersist.current = true;
+    dispatch({ type: "HYDRATE", payload: emptyData, user: null });
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    window.location.assign("/login");
+  }, [supabase]);
 
   const value = useMemo<BlackoutContextValue>(
     () => ({
@@ -212,6 +423,7 @@ export function BlackoutProvider({ children }: { children: React.ReactNode }) {
       deleteMetric,
       importAll,
       resetAll,
+      signOut,
     }),
     [
       state,
@@ -225,6 +437,7 @@ export function BlackoutProvider({ children }: { children: React.ReactNode }) {
       deleteMetric,
       importAll,
       resetAll,
+      signOut,
     ],
   );
 

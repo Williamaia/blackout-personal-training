@@ -1,0 +1,19 @@
+---
+description: OpenSpec é obrigatório antes de implementar features, mudanças de comportamento ou bugs relevantes no BLACKOUT.
+alwaysApply: true
+---
+
+# OpenSpec obrigatório
+
+Antes de desenvolver qualquer funcionalidade nova, alteração de comportamento ou correção relevante:
+
+1. Analisar a solicitação e as capacidades afetadas.
+2. Criar ou atualizar uma change em `openspec/changes/`.
+3. Escrever `proposal.md`, deltas em `specs/`, `design.md` quando houver decisão arquitetural, e `tasks.md`.
+4. Validar com `npx @fission-ai/openspec validate <change> --all` (ou o comando equivalente da versão instalada).
+5. Apresentar a proposta e **aguardar aprovação explícita**.
+6. Só então implementar as tarefas.
+7. Atualizar a spec se a implementação divergir.
+8. Arquivar a change com o fluxo oficial.
+
+Nunca implementar feature antes de documentá-la. Nunca alterar requisitos existentes em silêncio. Reutilizar capacidades em `openspec/specs/` em vez de duplicar.

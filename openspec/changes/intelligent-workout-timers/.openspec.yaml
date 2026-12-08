@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-07
+goal: Melhorar cronômetros de descanso e de duração, persistir por timestamp e
+  contar séries preenchidas sem depender só do check.

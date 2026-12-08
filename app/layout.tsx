@@ -1,5 +1,6 @@
 import { BlackoutProvider } from "@/hooks/blackout-provider";
 import { RegisterSW } from "@/components/layout/register-sw";
+import { getPublicSupabaseConfig } from "@/lib/supabase/env";
 import type { Metadata, Viewport } from "next";
 import { Archivo_Black, Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import type { ReactNode } from "react";
@@ -48,13 +49,15 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const { url, anonKey } = getPublicSupabaseConfig();
+
   return (
     <html
       lang="pt-BR"
       className={`${brand.variable} ${display.variable} ${sans.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-bg font-sans text-white">
-        <BlackoutProvider>
+        <BlackoutProvider supabaseUrl={url} supabaseAnonKey={anonKey}>
           {children}
           <RegisterSW />
         </BlackoutProvider>

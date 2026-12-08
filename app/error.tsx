@@ -13,7 +13,7 @@ export default function ErrorPage({
       <p className="text-[11px] font-display uppercase tracking-[0.22em] text-accent">Falha</p>
       <h1 className="mt-2 font-display text-4xl">Algo saiu do ritmo.</h1>
       <p className="mt-3 text-sm text-muted">
-        Recarregue esta tela. Seus dados locais permanecem no navegador.
+        Recarregue esta tela. Os dados da conta ficam no servidor; o treino em andamento neste aparelho não é apagado.
       </p>
       <Button className="mt-6" onClick={reset}>
         Tentar de novo

@@ -1,0 +1,29 @@
+schema: spec-driven
+
+context: |
+  BLACKOUT é um PWA pessoal de treinos. Identidade visual inegociável: #080808, #141414, branco, #E32636; fontes Archivo Black, Bricolage Grotesque e DM Sans.
+  Persistência em LocalStorage na chave blackout:data:v1. Sem autenticação e sem backend nesta fase.
+  Artefatos OpenSpec em português (Brasil).
+  Nunca implementar uma change antes da aprovação explícita do usuário.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

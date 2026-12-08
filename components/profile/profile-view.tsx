@@ -10,8 +10,19 @@ import { exportData, importDataFile } from "@/lib/storage";
 import { useRef, useState } from "react";
 
 export function ProfileView() {
-  const { profile, patchProfile, workouts, history, metrics, importAll, resetAll, persistError, seedVersion } =
-    useBlackout();
+  const {
+    profile,
+    patchProfile,
+    workouts,
+    history,
+    metrics,
+    importAll,
+    resetAll,
+    persistError,
+    seedVersion,
+    user,
+    signOut,
+  } = useBlackout();
   const [confirmReset, setConfirmReset] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -33,9 +44,25 @@ export function ProfileView() {
 
   return (
     <div className="space-y-5">
-      <header>
-        <p className="text-[11px] font-display uppercase tracking-[0.22em] text-accent">Conta local</p>
-        <h1 className="font-display text-4xl tracking-tight">Perfil</h1>
+      <header className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-display uppercase tracking-[0.22em] text-accent">
+            {user?.email ?? "Conta"}
+          </p>
+          <h1 className="font-display text-4xl tracking-tight">Perfil</h1>
+        </div>
+        {user?.avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={user.avatarUrl}
+            alt=""
+            className="h-14 w-14 rounded-full border border-line object-cover"
+          />
+        ) : (
+          <div className="flex h-14 w-14 items-center justify-center rounded-full border border-line bg-surface-2 font-display text-lg text-muted">
+            {(profile.displayName || user?.email || "B").slice(0, 1).toUpperCase()}
+          </div>
+        )}
       </header>
 
       <Card className="space-y-4">
@@ -116,7 +143,18 @@ export function ProfileView() {
       </Card>
 
       <Card className="space-y-3">
-        <h2 className="font-display text-xl">Dados neste aparelho</h2>
+        <h2 className="font-display text-xl">Conta</h2>
+        <p className="text-sm text-muted">
+          {user?.email}
+          {user?.provider ? ` · ${user.provider}` : ""}
+        </p>
+        <Button variant="outline" className="w-full" onClick={() => void signOut()}>
+          Sair
+        </Button>
+      </Card>
+
+      <Card className="space-y-3">
+        <h2 className="font-display text-xl">Dados desta conta</h2>
         <p className="text-sm text-muted">
           {workouts.length} {workouts.length === 1 ? "treino" : "treinos"} · {history.length}{" "}
           {history.length === 1 ? "registro" : "registros"} · {metrics.length}{" "}
@@ -158,13 +196,13 @@ export function ProfileView() {
       <ConfirmDialog
         open={confirmReset}
         title="Apagar tudo?"
-        description="Treinos, histórico, medidas e o treino em andamento serão removidos deste navegador. Os GIFs da pasta Exercicios permanecem."
+        description="Treinos, histórico e medidas desta conta serão apagados no servidor. Os GIFs da pasta Exercicios permanecem."
         confirmLabel="Apagar"
         onClose={() => setConfirmReset(false)}
         onConfirm={() => {
           resetAll();
           setConfirmReset(false);
-          setMessage("Dados locais apagados.");
+          setMessage("Dados da conta apagados.");
         }}
       />
     </div>
