@@ -33,7 +33,7 @@ export function createId() {
   });
 }
 
-const ASSET_VERSION = "20261208b";
+const ASSET_VERSION = "20261208c";
 
 export function encodeAssetPath(filePath: string) {
   const encoded = filePath
