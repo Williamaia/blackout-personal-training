@@ -63,7 +63,7 @@ export function WorkoutDetail({ id }: { id: string }) {
       <div className="grid gap-3">
         {workout.exercises.map((exercise, index) => (
           <Card key={exercise.id} className="flex gap-3">
-            <ExerciseGif path={exercise.gifPath} name={exercise.name} compact className="h-20 w-20 rounded-2xl" />
+            <ExerciseGif path={exercise.gifPath} name={exercise.name} compact className="h-32 w-32 shrink-0 rounded-2xl" />
             <div className="min-w-0">
               <p className="text-[11px] uppercase tracking-[0.16em] text-muted">
                 {String(index + 1).padStart(2, "0")} · {exercise.muscleGroup}

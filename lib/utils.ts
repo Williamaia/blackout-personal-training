@@ -33,11 +33,15 @@ export function createId() {
   });
 }
 
+const ASSET_VERSION = "20261208b";
+
 export function encodeAssetPath(filePath: string) {
-  return filePath
+  const encoded = filePath
     .split("/")
     .map((segment, index) => (index === 0 ? segment : encodeURIComponent(segment)))
     .join("/");
+  const separator = encoded.includes("?") ? "&" : "?";
+  return `${encoded}${separator}v=${ASSET_VERSION}`;
 }
 
 export function formatKg(value: number) {
