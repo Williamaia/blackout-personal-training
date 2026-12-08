@@ -79,13 +79,13 @@ Mapeamento previsto (pendentes ficam `gifPath` vazio e entram numa lista no PR):
 | D | Crucifixo inverso (peck deck) | `trapezio__voador-na-maquina-para-deltoides-posteriores` |
 | D | Remada baixa | `costas__remada-sentada-com-cabo` |
 | D | Encolhimento | `trapezio__encolhimento-com-halteres` |
-| E | Prancha com arraste | *pendente* (sem Abdômen no catálogo) |
-| E | Abdominal na polia | *pendente* |
-| E | Elevação de pernas | *pendente* (não usar “estilo sapo” nem bike ergométrica) |
-| E | Abdominal oblíquo | *pendente* |
-| E | Prancha lateral dinâmica | *pendente* |
-| E | Bicicleta no solo | *pendente* |
-| E | Vácuo abdominal | *pendente* (`contracao-abdominal` não é hypopressivo) |
+| E | Prancha com arraste | `abdomen__prancha-com-arraste-com-disco` |
+| E | Abdominal na polia | `abdomen__abdominal-na-polia-ajoelhado` |
+| E | Elevação de pernas | `abdomen__elevacao-de-pernas` |
+| E | Abdominal oblíquo | `abdomen__abdominal-obliquo-com-peso` |
+| E | Prancha lateral dinâmica | `abdomen__prancha-lateral-dinamica` |
+| E | Bicicleta no solo | `abdomen__bicicleta-no-solo` |
+| E | Vácuo abdominal | `abdomen__vacuo-abdominal` |
 
 Não usar `peitoral__voador-no-pec-deck` no crucifixo inverso (é peito).
 

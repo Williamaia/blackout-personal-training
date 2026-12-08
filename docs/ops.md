@@ -60,7 +60,7 @@ node scripts/lorena-advanced-plan.mjs
 node scripts/import-workouts.mjs --email lorenamarcondes0710@gmail.com --file data/lorena-advanced-plan.json
 ```
 
-Sem service role, rode `scripts/seed-lorena-advanced-plan.sql` no SQL Editor. Outro backup:
+Sem service role, rode `scripts/seed-lorena-advanced-plan.sql` no SQL Editor. Se o plano já existir e só faltar os GIFs do Treino E, rode `scripts/update-lorena-abdomen-gifs.sql`. Outro backup:
 
 ```bash
 node scripts/import-workouts.mjs --email lorenamarcondes0710@gmail.com --file backup.json

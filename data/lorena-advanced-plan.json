@@ -1,14 +1,6 @@
 {
   "email": "lorenamarcondes0710@gmail.com",
-  "pendingGifs": [
-    "E — Prancha com arraste (disco)",
-    "E — Abdominal na polia (ajoelhado)",
-    "E — Elevação de pernas (suspensa ou banco)",
-    "E — Abdominal oblíquo (com peso)",
-    "E — Prancha lateral (dinâmica)",
-    "E — Bicicleta no solo",
-    "E — Vácuo abdominal (hypopressivo)"
-  ],
+  "pendingGifs": [],
   "workouts": [
     {
       "id": "lorena-adv-30d:a",
@@ -464,7 +456,7 @@
       "name": "E — Abdômen e Cintura",
       "description": "TREINO AVANÇADO FEMININO — 30 DIAS\n\nTreinamento intenso, técnico e estratégico, com foco em hipertrofia, definição muscular, desenvolvimento de glúteos, pernas, membros superiores e fortalecimento do core.\n\nSemana: Segunda A — Perna (Coxa) · Terça B — Braço · Quarta C — Glúteo · Quinta D — Costas · Sexta E — Abdômen e Cintura · Sábado Cardio + Mobilidade (20–30 min) · Domingo descanso ativo (caminhada leve e alongamento).\n\nProgressão 30 dias:\n• Semana 1: adaptação técnica + carga moderada.\n• Semana 2: aumentar a carga em 5–10%.\n• Semana 3: manter a carga alta e reduzir os intervalos.\n• Semana 4: mais intensidade (drop set, rest-pause ou +1 série nos principais).\n\nOrientações: cargas desafiadoras nas últimas reps; execução correta e controle; intervalo 60–90s nos compostos e 30–60s nos isoladores; priorizar proteínas, fibras e bons carboidratos; 2,5–3 L de água/dia; 7–9h de sono.\n\nFoco do dia: definição abdominal, cintura, core forte e postura.",
       "muscleGroups": [
-        "Core"
+        "Abdômen"
       ],
       "weekdays": [
         5
@@ -474,87 +466,87 @@
       "exercises": [
         {
           "id": "lorena-adv-30d:e:prancha-arraste",
-          "catalogId": null,
+          "catalogId": "abdomen__prancha-com-arraste-com-disco",
           "name": "Prancha com arraste (com disco)",
-          "muscleGroup": "Core",
-          "gifPath": "",
+          "muscleGroup": "Abdômen",
+          "gifPath": "/Exercicios/Abdômen/Prancha com arraste com disco.gif",
           "sets": 4,
           "reps": "30-40s",
           "restSeconds": 30,
           "weightKg": 0,
-          "notes": "Em prancha, arraste o disco + carga aos lados, ativando o core. GIF pendente: sem correspondência fiel no catálogo."
+          "notes": "Em prancha, arraste o disco + carga aos lados, ativando o core."
         },
         {
           "id": "lorena-adv-30d:e:abdominal-polia",
-          "catalogId": null,
+          "catalogId": "abdomen__abdominal-na-polia-ajoelhado",
           "name": "Abdominal na polia (ajoelhado)",
-          "muscleGroup": "Core",
-          "gifPath": "",
+          "muscleGroup": "Abdômen",
+          "gifPath": "/Exercicios/Abdômen/Abdominal na polia ajoelhado.gif",
           "sets": 4,
           "reps": "12-15",
           "restSeconds": 45,
           "weightKg": 0,
-          "notes": "Flexione o tronco, contraindo o abdômen no final. GIF pendente: sem correspondência fiel no catálogo."
+          "notes": "Flexione o tronco, contraindo o abdômen no final."
         },
         {
           "id": "lorena-adv-30d:e:elevacao-pernas",
-          "catalogId": null,
+          "catalogId": "abdomen__elevacao-de-pernas",
           "name": "Elevação de pernas (suspensa ou no banco)",
-          "muscleGroup": "Core",
-          "gifPath": "",
+          "muscleGroup": "Abdômen",
+          "gifPath": "/Exercicios/Abdômen/Elevação de pernas.gif",
           "sets": 4,
           "reps": "12-15",
           "restSeconds": 45,
           "weightKg": 0,
-          "notes": "Mantenha o abdômen contraído, sem balançar. GIF pendente: sem correspondência fiel no catálogo."
+          "notes": "Mantenha o abdômen contraído, sem balançar."
         },
         {
           "id": "lorena-adv-30d:e:obliquo",
-          "catalogId": null,
+          "catalogId": "abdomen__abdominal-obliquo-com-peso",
           "name": "Abdominal oblíquo (com peso)",
-          "muscleGroup": "Core",
-          "gifPath": "",
+          "muscleGroup": "Abdômen",
+          "gifPath": "/Exercicios/Abdômen/Abdominal oblíquo com peso.gif",
           "sets": 3,
           "reps": "20 (10 cada lado)",
           "restSeconds": 45,
           "weightKg": 0,
-          "notes": "Rotação controlada do tronco, focando na cintura. GIF pendente: sem correspondência fiel no catálogo."
+          "notes": "Rotação controlada do tronco, focando na cintura."
         },
         {
           "id": "lorena-adv-30d:e:prancha-lateral",
-          "catalogId": null,
+          "catalogId": "abdomen__prancha-lateral-dinamica",
           "name": "Prancha lateral (dinâmica)",
-          "muscleGroup": "Core",
-          "gifPath": "",
+          "muscleGroup": "Abdômen",
+          "gifPath": "/Exercicios/Abdômen/Prancha lateral dinâmica.gif",
           "sets": 3,
           "reps": "30-40s cada lado",
           "restSeconds": 30,
           "weightKg": 0,
-          "notes": "Mantenha o quadril alto e contraia a lateral do abdômen. GIF pendente: sem correspondência fiel no catálogo."
+          "notes": "Mantenha o quadril alto e contraia a lateral do abdômen."
         },
         {
           "id": "lorena-adv-30d:e:bicicleta",
-          "catalogId": null,
+          "catalogId": "abdomen__bicicleta-no-solo",
           "name": "Bicicleta no solo (com controle)",
-          "muscleGroup": "Core",
-          "gifPath": "",
+          "muscleGroup": "Abdômen",
+          "gifPath": "/Exercicios/Abdômen/Bicicleta no solo.gif",
           "sets": 3,
           "reps": "20-25",
           "restSeconds": 45,
           "weightKg": 0,
-          "notes": "Movimento alternado, levando o cotovelo ao joelho. GIF pendente: sem correspondência fiel no catálogo."
+          "notes": "Movimento alternado, levando o cotovelo ao joelho."
         },
         {
           "id": "lorena-adv-30d:e:vacuo",
-          "catalogId": null,
+          "catalogId": "abdomen__vacuo-abdominal",
           "name": "Vácuo abdominal (hypopressivo)",
-          "muscleGroup": "Core",
-          "gifPath": "",
+          "muscleGroup": "Abdômen",
+          "gifPath": "/Exercicios/Abdômen/Vácuo abdominal.gif",
           "sets": 3,
           "reps": "30-40s",
           "restSeconds": 30,
           "weightKg": 0,
-          "notes": "Expire todo o ar, contraia o abdômen e mantenha a contração. GIF pendente: sem correspondência fiel no catálogo."
+          "notes": "Expire todo o ar, contraia o abdômen e mantenha a contração."
         }
       ]
     }

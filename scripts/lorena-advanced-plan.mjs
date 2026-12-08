@@ -5,9 +5,7 @@
  *   node scripts/lorena-advanced-plan.mjs
  *   node scripts/import-workouts.mjs --email lorenamarcondes0710@gmail.com --file data/lorena-advanced-plan.json
  *
- * GIFs pendentes (sem match fiel no catálogo):
- * E — Prancha com arraste; Abdominal na polia; Elevação de pernas;
- * Abdominal oblíquo; Prancha lateral dinâmica; Bicicleta no solo; Vácuo abdominal.
+ * Treino E usa public/Exercicios/Abdômen (GIFs enviados; marcas d'água removidas).
  */
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
@@ -32,15 +30,7 @@ Progressão 30 dias:
 
 Orientações: cargas desafiadoras nas últimas reps; execução correta e controle; intervalo 60–90s nos compostos e 30–60s nos isoladores; priorizar proteínas, fibras e bons carboidratos; 2,5–3 L de água/dia; 7–9h de sono.`;
 
-export const PENDING_GIFS = [
-  "E — Prancha com arraste (disco)",
-  "E — Abdominal na polia (ajoelhado)",
-  "E — Elevação de pernas (suspensa ou banco)",
-  "E — Abdominal oblíquo (com peso)",
-  "E — Prancha lateral (dinâmica)",
-  "E — Bicicleta no solo",
-  "E — Vácuo abdominal (hypopressivo)",
-];
+export const PENDING_GIFS = [];
 
 export function uuidFrom(id) {
   if (UUID_RE.test(id)) return id;
@@ -175,18 +165,18 @@ export async function buildLorenaPlan() {
       id: "lorena-adv-30d:e",
       name: "E — Abdômen e Cintura",
       description: describe("Foco do dia: definição abdominal, cintura, core forte e postura."),
-      muscleGroups: ["Core"],
+      muscleGroups: ["Abdômen"],
       weekdays: [5],
       createdAt: CREATED_AT,
       updatedAt: CREATED_AT,
       exercises: [
-        exercise("e", "prancha-arraste", "Prancha com arraste (com disco)", null, 4, "30-40s", 30, "Em prancha, arraste o disco + carga aos lados, ativando o core. GIF pendente: sem correspondência fiel no catálogo."),
-        exercise("e", "abdominal-polia", "Abdominal na polia (ajoelhado)", null, 4, "12-15", 45, "Flexione o tronco, contraindo o abdômen no final. GIF pendente: sem correspondência fiel no catálogo."),
-        exercise("e", "elevacao-pernas", "Elevação de pernas (suspensa ou no banco)", null, 4, "12-15", 45, "Mantenha o abdômen contraído, sem balançar. GIF pendente: sem correspondência fiel no catálogo."),
-        exercise("e", "obliquo", "Abdominal oblíquo (com peso)", null, 3, "20 (10 cada lado)", 45, "Rotação controlada do tronco, focando na cintura. GIF pendente: sem correspondência fiel no catálogo."),
-        exercise("e", "prancha-lateral", "Prancha lateral (dinâmica)", null, 3, "30-40s cada lado", 30, "Mantenha o quadril alto e contraia a lateral do abdômen. GIF pendente: sem correspondência fiel no catálogo."),
-        exercise("e", "bicicleta", "Bicicleta no solo (com controle)", null, 3, "20-25", 45, "Movimento alternado, levando o cotovelo ao joelho. GIF pendente: sem correspondência fiel no catálogo."),
-        exercise("e", "vacuo", "Vácuo abdominal (hypopressivo)", null, 3, "30-40s", 30, "Expire todo o ar, contraia o abdômen e mantenha a contração. GIF pendente: sem correspondência fiel no catálogo."),
+        exercise("e", "prancha-arraste", "Prancha com arraste (com disco)", "abdomen__prancha-com-arraste-com-disco", 4, "30-40s", 30, "Em prancha, arraste o disco + carga aos lados, ativando o core."),
+        exercise("e", "abdominal-polia", "Abdominal na polia (ajoelhado)", "abdomen__abdominal-na-polia-ajoelhado", 4, "12-15", 45, "Flexione o tronco, contraindo o abdômen no final."),
+        exercise("e", "elevacao-pernas", "Elevação de pernas (suspensa ou no banco)", "abdomen__elevacao-de-pernas", 4, "12-15", 45, "Mantenha o abdômen contraído, sem balançar."),
+        exercise("e", "obliquo", "Abdominal oblíquo (com peso)", "abdomen__abdominal-obliquo-com-peso", 3, "20 (10 cada lado)", 45, "Rotação controlada do tronco, focando na cintura."),
+        exercise("e", "prancha-lateral", "Prancha lateral (dinâmica)", "abdomen__prancha-lateral-dinamica", 3, "30-40s cada lado", 30, "Mantenha o quadril alto e contraia a lateral do abdômen."),
+        exercise("e", "bicicleta", "Bicicleta no solo (com controle)", "abdomen__bicicleta-no-solo", 3, "20-25", 45, "Movimento alternado, levando o cotovelo ao joelho."),
+        exercise("e", "vacuo", "Vácuo abdominal (hypopressivo)", "abdomen__vacuo-abdominal", 3, "30-40s", 30, "Expire todo o ar, contraia o abdômen e mantenha a contração."),
       ],
     },
   ];
@@ -308,8 +298,8 @@ if (process.argv[1]?.replaceAll("\\", "/").endsWith("lorena-advanced-plan.mjs"))
   const emptyGifs = plan.workouts.flatMap((workout) =>
     workout.exercises.filter((item) => !item.gifPath).map((item) => item.name),
   );
-  if (emptyGifs.length !== 7) {
-    throw new Error(`Esperado 7 GIFs pendentes; veio ${emptyGifs.length}: ${emptyGifs.join(", ")}`);
+  if (emptyGifs.length !== 0) {
+    throw new Error(`GIF sem arquivo: ${emptyGifs.join(", ")}`);
   }
   await writeFile(
     resolve("data/lorena-advanced-plan.json"),

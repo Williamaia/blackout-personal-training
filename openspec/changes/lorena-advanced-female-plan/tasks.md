@@ -4,7 +4,7 @@
 
 - [x] 1.1 Gerar o JSON das 5 fichas A–E (39 exercícios, UUID `blackout:lorena-adv-30d:*`) e conferir nomes, séries, reps/tempo e notas técnicas contra o pedido
 - [x] 1.2 Preencher o cabeçalho compartilhado (nome do plano, sáb/dom, progressão 4 semanas, orientações gerais) na `description` e conferir que aparece em A–E
-- [x] 1.3 Mapear GIFs conforme `design.md`, deixar `gifPath` vazio nos 7 do Treino E (e qualquer outro sem match fiel) e listar os pendentes num comentário no payload
+- [x] 1.3 Mapear GIFs conforme `design.md`, incluindo os 7 do Treino E em `public/Exercicios/Abdômen/` (sem marcas d'água)
 
 ## 2. Persistência só na Lorena
 

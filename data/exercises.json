@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-07T21:24:21.059Z",
-  "total": 963,
+  "generatedAt": "2026-12-08T03:26:58.993Z",
+  "total": 970,
   "muscleGroups": [
+    "Abdômen",
     "Antebraços",
     "Bíceps",
     "Calistenia",
@@ -20,6 +21,48 @@
     "Tríceps"
   ],
   "exercises": [
+    {
+      "id": "abdomen__abdominal-na-polia-ajoelhado",
+      "name": "Abdominal na polia ajoelhado",
+      "muscleGroup": "Abdômen",
+      "gifPath": "/Exercicios/Abdômen/Abdominal na polia ajoelhado.gif"
+    },
+    {
+      "id": "abdomen__abdominal-obliquo-com-peso",
+      "name": "Abdominal oblíquo com peso",
+      "muscleGroup": "Abdômen",
+      "gifPath": "/Exercicios/Abdômen/Abdominal oblíquo com peso.gif"
+    },
+    {
+      "id": "abdomen__bicicleta-no-solo",
+      "name": "Bicicleta no solo",
+      "muscleGroup": "Abdômen",
+      "gifPath": "/Exercicios/Abdômen/Bicicleta no solo.gif"
+    },
+    {
+      "id": "abdomen__elevacao-de-pernas",
+      "name": "Elevação de pernas",
+      "muscleGroup": "Abdômen",
+      "gifPath": "/Exercicios/Abdômen/Elevação de pernas.gif"
+    },
+    {
+      "id": "abdomen__prancha-com-arraste-com-disco",
+      "name": "Prancha com arraste com disco",
+      "muscleGroup": "Abdômen",
+      "gifPath": "/Exercicios/Abdômen/Prancha com arraste com disco.gif"
+    },
+    {
+      "id": "abdomen__prancha-lateral-dinamica",
+      "name": "Prancha lateral dinâmica",
+      "muscleGroup": "Abdômen",
+      "gifPath": "/Exercicios/Abdômen/Prancha lateral dinâmica.gif"
+    },
+    {
+      "id": "abdomen__vacuo-abdominal",
+      "name": "Vácuo abdominal",
+      "muscleGroup": "Abdômen",
+      "gifPath": "/Exercicios/Abdômen/Vácuo abdominal.gif"
+    },
     {
       "id": "antebracos__flexao-de-pulso-neutra-sentado-com-halteres",
       "name": "Flexão de Pulso Neutra Sentado com Halteres",

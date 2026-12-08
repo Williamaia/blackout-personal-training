@@ -1,5 +1,5 @@
 -- TREINO AVANÇADO FEMININO — 30 DIAS for lorenamarcondes0710@gmail.com
--- Pending GIFs: E — Prancha com arraste (disco); E — Abdominal na polia (ajoelhado); E — Elevação de pernas (suspensa ou banco); E — Abdominal oblíquo (com peso); E — Prancha lateral (dinâmica); E — Bicicleta no solo; E — Vácuo abdominal (hypopressivo)
+-- Pending GIFs: 
 do $$
 declare
   uid uuid;
@@ -713,7 +713,7 @@ Progressão 30 dias:
 Orientações: cargas desafiadoras nas últimas reps; execução correta e controle; intervalo 60–90s nos compostos e 30–60s nos isoladores; priorizar proteínas, fibras e bons carboidratos; 2,5–3 L de água/dia; 7–9h de sono.
 
 Foco do dia: definição abdominal, cintura, core forte e postura.',
-    ARRAY['Core']::text[],
+    ARRAY['Abdômen']::text[],
     ARRAY[5]::int[],
     timestamptz '2026-12-08T00:00:00.000Z',
     timestamptz '2026-12-08T00:00:00.000Z'
@@ -734,15 +734,15 @@ Foco do dia: definição abdominal, cintura, core forte e postura.',
     'ff3a5c9a-4830-4a01-b5e0-392e32075f30'::uuid,
     uid,
     0,
-    null,
+    'abdomen__prancha-com-arraste-com-disco',
     'Prancha com arraste (com disco)',
-    'Core',
-    '',
+    'Abdômen',
+    '/Exercicios/Abdômen/Prancha com arraste com disco.gif',
     4,
     '30-40s',
     30,
     0,
-    'Em prancha, arraste o disco + carga aos lados, ativando o core. GIF pendente: sem correspondência fiel no catálogo.'
+    'Em prancha, arraste o disco + carga aos lados, ativando o core.'
   );
 
   insert into public.workout_exercises (id, workout_id, user_id, position, catalog_id, name, muscle_group, gif_path, sets, reps, rest_seconds, weight_kg, notes)
@@ -751,15 +751,15 @@ Foco do dia: definição abdominal, cintura, core forte e postura.',
     'ff3a5c9a-4830-4a01-b5e0-392e32075f30'::uuid,
     uid,
     1,
-    null,
+    'abdomen__abdominal-na-polia-ajoelhado',
     'Abdominal na polia (ajoelhado)',
-    'Core',
-    '',
+    'Abdômen',
+    '/Exercicios/Abdômen/Abdominal na polia ajoelhado.gif',
     4,
     '12-15',
     45,
     0,
-    'Flexione o tronco, contraindo o abdômen no final. GIF pendente: sem correspondência fiel no catálogo.'
+    'Flexione o tronco, contraindo o abdômen no final.'
   );
 
   insert into public.workout_exercises (id, workout_id, user_id, position, catalog_id, name, muscle_group, gif_path, sets, reps, rest_seconds, weight_kg, notes)
@@ -768,15 +768,15 @@ Foco do dia: definição abdominal, cintura, core forte e postura.',
     'ff3a5c9a-4830-4a01-b5e0-392e32075f30'::uuid,
     uid,
     2,
-    null,
+    'abdomen__elevacao-de-pernas',
     'Elevação de pernas (suspensa ou no banco)',
-    'Core',
-    '',
+    'Abdômen',
+    '/Exercicios/Abdômen/Elevação de pernas.gif',
     4,
     '12-15',
     45,
     0,
-    'Mantenha o abdômen contraído, sem balançar. GIF pendente: sem correspondência fiel no catálogo.'
+    'Mantenha o abdômen contraído, sem balançar.'
   );
 
   insert into public.workout_exercises (id, workout_id, user_id, position, catalog_id, name, muscle_group, gif_path, sets, reps, rest_seconds, weight_kg, notes)
@@ -785,15 +785,15 @@ Foco do dia: definição abdominal, cintura, core forte e postura.',
     'ff3a5c9a-4830-4a01-b5e0-392e32075f30'::uuid,
     uid,
     3,
-    null,
+    'abdomen__abdominal-obliquo-com-peso',
     'Abdominal oblíquo (com peso)',
-    'Core',
-    '',
+    'Abdômen',
+    '/Exercicios/Abdômen/Abdominal oblíquo com peso.gif',
     3,
     '20 (10 cada lado)',
     45,
     0,
-    'Rotação controlada do tronco, focando na cintura. GIF pendente: sem correspondência fiel no catálogo.'
+    'Rotação controlada do tronco, focando na cintura.'
   );
 
   insert into public.workout_exercises (id, workout_id, user_id, position, catalog_id, name, muscle_group, gif_path, sets, reps, rest_seconds, weight_kg, notes)
@@ -802,15 +802,15 @@ Foco do dia: definição abdominal, cintura, core forte e postura.',
     'ff3a5c9a-4830-4a01-b5e0-392e32075f30'::uuid,
     uid,
     4,
-    null,
+    'abdomen__prancha-lateral-dinamica',
     'Prancha lateral (dinâmica)',
-    'Core',
-    '',
+    'Abdômen',
+    '/Exercicios/Abdômen/Prancha lateral dinâmica.gif',
     3,
     '30-40s cada lado',
     30,
     0,
-    'Mantenha o quadril alto e contraia a lateral do abdômen. GIF pendente: sem correspondência fiel no catálogo.'
+    'Mantenha o quadril alto e contraia a lateral do abdômen.'
   );
 
   insert into public.workout_exercises (id, workout_id, user_id, position, catalog_id, name, muscle_group, gif_path, sets, reps, rest_seconds, weight_kg, notes)
@@ -819,15 +819,15 @@ Foco do dia: definição abdominal, cintura, core forte e postura.',
     'ff3a5c9a-4830-4a01-b5e0-392e32075f30'::uuid,
     uid,
     5,
-    null,
+    'abdomen__bicicleta-no-solo',
     'Bicicleta no solo (com controle)',
-    'Core',
-    '',
+    'Abdômen',
+    '/Exercicios/Abdômen/Bicicleta no solo.gif',
     3,
     '20-25',
     45,
     0,
-    'Movimento alternado, levando o cotovelo ao joelho. GIF pendente: sem correspondência fiel no catálogo.'
+    'Movimento alternado, levando o cotovelo ao joelho.'
   );
 
   insert into public.workout_exercises (id, workout_id, user_id, position, catalog_id, name, muscle_group, gif_path, sets, reps, rest_seconds, weight_kg, notes)
@@ -836,15 +836,15 @@ Foco do dia: definição abdominal, cintura, core forte e postura.',
     'ff3a5c9a-4830-4a01-b5e0-392e32075f30'::uuid,
     uid,
     6,
-    null,
+    'abdomen__vacuo-abdominal',
     'Vácuo abdominal (hypopressivo)',
-    'Core',
-    '',
+    'Abdômen',
+    '/Exercicios/Abdômen/Vácuo abdominal.gif',
     3,
     '30-40s',
     30,
     0,
-    'Expire todo o ar, contraia o abdômen e mantenha a contração. GIF pendente: sem correspondência fiel no catálogo.'
+    'Expire todo o ar, contraia o abdômen e mantenha a contração.'
   );
 
 end;
