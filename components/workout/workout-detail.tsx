@@ -41,7 +41,9 @@ export function WorkoutDetail({ id }: { id: string }) {
           {workout.muscleGroups.join(" · ") || "Divisão"}
         </p>
         <h1 className="mt-2 font-display text-4xl tracking-tight">{workout.name}</h1>
-        {workout.description ? <p className="mt-3 text-sm leading-6 text-muted">{workout.description}</p> : null}
+        {workout.description ? (
+          <p className="mt-3 whitespace-pre-line text-sm leading-6 text-muted">{workout.description}</p>
+        ) : null}
         {workout.weekdays.length > 0 ? (
           <p className="mt-3 text-xs uppercase tracking-[0.16em] text-muted">
             {WEEKDAYS.filter((day) => workout.weekdays.includes(day.id))

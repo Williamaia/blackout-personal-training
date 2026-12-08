@@ -6,7 +6,7 @@ Controlar quem pode usar o BLACKOUT por lista de e-mails no backend, com caminho
 ## ADDED Requirements
 
 ### Requirement: Allowlist no backend
-O conjunto de e-mails autorizados MUST viver no backend (tabela `authorized_emails`, com seed inicial). MUST ser configurável sem recompilar o cliente. Os dois e-mails iniciais são `williamaiadias@gmail.com` e `loranamarcondes0710@gmail.com`.
+O conjunto de e-mails autorizados MUST viver no backend (tabela `authorized_emails`, com seed inicial). MUST ser configurável sem recompilar o cliente. Os dois e-mails iniciais são `williamaiadias@gmail.com` e `lorenamarcondes0710@gmail.com`.
 
 #### Scenario: Inclusão futura
 - **GIVEN** um terceiro e-mail ainda não autorizado

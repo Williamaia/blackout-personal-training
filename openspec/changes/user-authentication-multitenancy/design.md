@@ -39,7 +39,7 @@ Preferências atuais do tipo `Profile` (rest, som, meta) vão em `profiles` (col
 
 Display names iniciais (aplicados só se o perfil ainda não tiver nome):
 - williamaiadias@gmail.com → William
-- loranamarcondes0710@gmail.com → Lorena
+- lorenamarcondes0710@gmail.com → Lorena
 
 ### Decision: todas as entidades pessoais com `user_id uuid references auth.users not null`
 Tabelas: `profiles`, `workouts`, `workout_exercises`, `history_entries`, `history_sets` (ou JSONB do entry), `body_metrics`, `authorized_emails`, `data_migrations`.

@@ -104,6 +104,7 @@ create index if not exists data_migrations_user_id_idx on public.data_migrations
 insert into public.authorized_emails (email, display_name, created_by)
 values
   ('williamaiadias@gmail.com', 'William', 'seed'),
+  ('lorenamarcondes0710@gmail.com', 'Lorena', 'seed'),
   ('loranamarcondes0710@gmail.com', 'Lorena', 'seed')
 on conflict (email) do update
   set display_name = excluded.display_name;

@@ -9,7 +9,7 @@ Perfil persistido no Postgres, 1:1 com o usuário autenticado no Supabase Auth, 
 Cada usuário autorizado MUST ter `profiles.id` igual a `auth.users.id`, com e-mail, nome, avatar, provedor, timestamps e preferências. O frontend MUST NOT aceitar um `user_id` escolhido pelo cliente para criar ou trocar de perfil.
 
 #### Scenario: Primeiro login da Lorena
-- **GIVEN** `loranamarcondes0710@gmail.com` na allowlist e OAuth válido
+- **GIVEN** `lorenamarcondes0710@gmail.com` na allowlist e OAuth válido
 - **WHEN** ela autentica pela primeira vez
 - **THEN** um perfil é criado com esse `id`
 - **AND** o nome de exibição inicial é Lorena se ainda vazio

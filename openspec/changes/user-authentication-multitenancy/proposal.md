@@ -29,7 +29,7 @@ Não há backend, Supabase, middleware de rota nem `user_id`. Seeds A–E entram
 
 E-mails iniciais autorizados (não são contas criadas por nós):
 - `williamaiadias@gmail.com` → display name William
-- `loranamarcondes0710@gmail.com` → display name Lorena
+- `lorenamarcondes0710@gmail.com` → display name Lorena
 
 ### New Capabilities
 - Autenticação OAuth e sessão cookie.

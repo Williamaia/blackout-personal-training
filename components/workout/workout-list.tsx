@@ -53,7 +53,7 @@ export function WorkoutList() {
                   <div>
                     <h2 className="font-display text-2xl">{workout.name}</h2>
                     <p className="mt-1 text-sm text-muted">
-                      {workout.description || workout.muscleGroups.join(" · ") || "Sem grupo definido"}
+                      {workout.muscleGroups.join(" · ") || "Sem grupo definido"}
                     </p>
                   </div>
                   {session?.workoutId === workout.id ? (

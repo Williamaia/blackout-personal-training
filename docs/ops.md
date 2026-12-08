@@ -20,7 +20,7 @@ O BLACKOUT autentica por **e-mail e senha** com confirmação. Google, Facebook 
 Allowlist inicial (tabela `authorized_emails`, sem senha inventada por nós):
 
 - `williamaiadias@gmail.com` → William
-- `loranamarcondes0710@gmail.com` → Lorena
+- `lorenamarcondes0710@gmail.com` → Lorena
 
 Para convidar alguém depois: `insert into authorized_emails (email, display_name) values ('email@dominio', 'Nome');` — sem redeploy do app.
 
@@ -53,10 +53,17 @@ SUPABASE_SERVICE_ROLE_KEY
 
 ## 4. Inserir treinos em um usuário
 
-Não existe mais seed global no cliente. A Lorena começa sem fichas.
+Não existe mais seed global no cliente. Plano avançado da Lorena:
 
 ```bash
-node scripts/import-workouts.mjs --email loranamarcondes0710@gmail.com --file backup.json
+node scripts/lorena-advanced-plan.mjs
+node scripts/import-workouts.mjs --email lorenamarcondes0710@gmail.com --file data/lorena-advanced-plan.json
+```
+
+Sem service role, rode `scripts/seed-lorena-advanced-plan.sql` no SQL Editor. Outro backup:
+
+```bash
+node scripts/import-workouts.mjs --email lorenamarcondes0710@gmail.com --file backup.json
 ```
 
 O JSON segue o formato de backup do perfil. O script resolve o `user_id` pelo e-mail em `profiles` e recusa e-mail fora da allowlist.
