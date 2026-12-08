@@ -5,6 +5,7 @@ import type {
   HistoryEntry,
   RestTimer,
   SessionExercise,
+  SetLog,
   Workout,
   WorkoutExercise,
 } from "@/types";
@@ -13,7 +14,32 @@ export function muscleGroupsFromExercises(exercises: WorkoutExercise[]) {
   return unique(exercises.map((exercise) => exercise.muscleGroup).filter(Boolean));
 }
 
-export function createSessionFromWorkout(workout: Workout): ActiveSession {
+export function lastCompletedLoad(
+  history: HistoryEntry[],
+  exercise: Pick<WorkoutExercise, "id" | "catalogId">,
+): { reps: number; weightKg: number } | null {
+  const chronological = [...history].sort(
+    (a, b) => +new Date(b.finishedAt) - +new Date(a.finishedAt),
+  );
+  for (const entry of chronological) {
+    const match =
+      entry.exercises.find((item) => item.workoutExerciseId === exercise.id) ??
+      (exercise.catalogId
+        ? entry.exercises.find((item) => item.catalogId === exercise.catalogId)
+        : undefined);
+    if (!match) continue;
+    const completed = match.sets.filter((set) => set.completed);
+    if (completed.length === 0) continue;
+    const last = completed.reduce((best, set) => (set.setNumber > best.setNumber ? set : best));
+    return { reps: last.reps, weightKg: last.weightKg };
+  }
+  return null;
+}
+
+export function createSessionFromWorkout(
+  workout: Workout,
+  history: HistoryEntry[] = [],
+): ActiveSession {
   return {
     id: createId(),
     workoutId: workout.id,
@@ -21,12 +47,18 @@ export function createSessionFromWorkout(workout: Workout): ActiveSession {
     startedAt: new Date().toISOString(),
     currentExerciseIndex: 0,
     rest: null,
-    exercises: workout.exercises.map((exercise) => toSessionExercise(exercise)),
+    exercises: workout.exercises.map((exercise) => toSessionExercise(exercise, history)),
   };
 }
 
-export function toSessionExercise(exercise: WorkoutExercise): SessionExercise {
+export function toSessionExercise(
+  exercise: WorkoutExercise,
+  history: HistoryEntry[] = [],
+): SessionExercise {
   const setCount = Math.max(1, exercise.sets || 1);
+  const last = lastCompletedLoad(history, exercise);
+  const reps = last?.reps ?? parseReps(exercise.reps);
+  const weightKg = last?.weightKg ?? exercise.weightKg ?? 0;
   return {
     id: createId(),
     workoutExerciseId: exercise.id,
@@ -40,8 +72,8 @@ export function toSessionExercise(exercise: WorkoutExercise): SessionExercise {
       id: createId(),
       setNumber: index + 1,
       targetReps: exercise.reps,
-      reps: parseReps(exercise.reps),
-      weightKg: exercise.weightKg || 0,
+      reps,
+      weightKg,
       completed: false,
     })),
   };
@@ -88,10 +120,41 @@ export function finishSession(session: ActiveSession): HistoryEntry {
 export function createRestTimer(durationSeconds: number): RestTimer {
   const remainingMs = durationSeconds * 1000;
   return {
-    running: true,
+    running: false,
     durationSeconds,
     remainingMs,
-    endsAt: Date.now() + remainingMs,
+    endsAt: null,
+  };
+}
+
+export function copyLoadForward(
+  sets: SetLog[],
+  fromSetId: string,
+  changes: Partial<Pick<SetLog, "reps" | "weightKg">>,
+): SetLog[] {
+  const from = sets.find((set) => set.id === fromSetId);
+  return sets.map((set) => {
+    if (set.id === fromSetId) return { ...set, ...changes };
+    if (!from || set.completed || set.setNumber <= from.setNumber) return set;
+    return { ...set, ...changes };
+  });
+}
+
+export function applySessionLoadsToWorkout(workout: Workout, session: ActiveSession): Workout {
+  return {
+    ...workout,
+    updatedAt: new Date().toISOString(),
+    exercises: workout.exercises.map((exercise) => {
+      const sessionExercise = session.exercises.find(
+        (item) => item.workoutExerciseId === exercise.id,
+      );
+      if (!sessionExercise) return exercise;
+      const completed = sessionExercise.sets.filter((set) => set.completed);
+      if (completed.length === 0) return exercise;
+      const last = completed.reduce((best, set) => (set.setNumber > best.setNumber ? set : best));
+      if (last.weightKg <= 0 && last.reps <= 0) return exercise;
+      return { ...exercise, weightKg: last.weightKg };
+    }),
   };
 }
 

@@ -9,6 +9,8 @@ import { RestTimer } from "@/components/workout/rest-timer";
 import { useBlackout } from "@/hooks/blackout-provider";
 import { playRestEndSound, vibrate } from "@/lib/utils";
 import {
+  applySessionLoadsToWorkout,
+  copyLoadForward,
   createRestTimer,
   finishSession,
   sessionSetCounts,
@@ -20,7 +22,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 export function SessionView() {
-  const { session, setSession, completeSession, profile, ready } = useBlackout();
+  const { session, setSession, completeSession, profile, ready, workouts, saveWorkout } = useBlackout();
   const router = useRouter();
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [done, setDone] = useState(false);
@@ -46,14 +48,20 @@ export function SessionView() {
   function updateSet(setId: string, changes: Partial<SetLog>) {
     patch({
       ...current,
-      exercises: current.exercises.map((item, itemIndex) =>
-        itemIndex === index
-          ? {
-              ...item,
-              sets: item.sets.map((set) => (set.id === setId ? { ...set, ...changes } : set)),
-            }
-          : item,
-      ),
+      exercises: current.exercises.map((item, itemIndex) => {
+        if (itemIndex !== index) return item;
+        const nextSets =
+          changes.reps !== undefined || changes.weightKg !== undefined
+            ? copyLoadForward(item.sets, setId, {
+                ...(changes.reps !== undefined ? { reps: changes.reps } : {}),
+                ...(changes.weightKg !== undefined ? { weightKg: changes.weightKg } : {}),
+              })
+            : item.sets;
+        return {
+          ...item,
+          sets: nextSets.map((set) => (set.id === setId ? { ...set, ...changes } : set)),
+        };
+      }),
     });
   }
 
@@ -93,6 +101,10 @@ export function SessionView() {
 
   function finish() {
     const entry = finishSession(current);
+    const workout = workouts.find((item) => item.id === current.workoutId);
+    if (workout) {
+      saveWorkout(applySessionLoadsToWorkout(workout, current));
+    }
     completeSession(entry);
     setDone(true);
     router.replace(`/historico/${entry.id}`);

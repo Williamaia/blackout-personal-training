@@ -43,7 +43,7 @@ export function DashboardView() {
       router.push("/treino");
       return;
     }
-    setSession(createSessionFromWorkout(todayWorkout));
+    setSession(createSessionFromWorkout(todayWorkout, history));
     router.push("/treino");
   }
 

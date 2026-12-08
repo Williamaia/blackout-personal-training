@@ -9,7 +9,7 @@ import { WEEKDAYS } from "@/types";
 import { useRouter } from "next/navigation";
 
 export function WorkoutDetail({ id }: { id: string }) {
-  const { workouts, session, setSession } = useBlackout();
+  const { workouts, history, session, setSession } = useBlackout();
   const router = useRouter();
   const workout = workouts.find((item) => item.id === id);
 
@@ -30,7 +30,7 @@ export function WorkoutDetail({ id }: { id: string }) {
       router.push("/treino");
       return;
     }
-    setSession(createSessionFromWorkout(workout));
+    setSession(createSessionFromWorkout(workout, history));
     router.push("/treino");
   }
 

@@ -119,7 +119,7 @@ export function ProfileView() {
           />
         </Field>
         <Toggle
-          label="Iniciar descanso ao concluir série"
+          label="Mostrar descanso ao concluir série"
           checked={profile.autoStartRest}
           onChange={(autoStartRest) => patchProfile({ autoStartRest })}
         />
